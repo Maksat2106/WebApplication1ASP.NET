@@ -1,0 +1,13 @@
+body {
+    background-image: url('/images/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* Улучшение читаемости контента */
+.card, .container {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(1px);
+}

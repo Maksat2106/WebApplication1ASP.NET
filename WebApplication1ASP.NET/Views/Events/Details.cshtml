@@ -1,0 +1,38 @@
+﻿@model WebApplication1ASP.NET.Models.Event
+
+@{
+    ViewData["Title"] = "Детали мероприятия";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h2><i class="bi bi-info-circle"></i> @Model.Title</h2>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Описание</dt>
+                <dd class="col-sm-9">@Model.Description</dd>
+
+                <dt class="col-sm-3">Дата и время</dt>
+                <dd class="col-sm-9">@Model.EventDate.ToString("dd.MM.yyyy HH:mm")</dd>
+
+                <dt class="col-sm-3">Место</dt>
+                <dd class="col-sm-9">@Model.Location</dd>
+
+                <dt class="col-sm-3">Макс. участников</dt>
+                <dd class="col-sm-9">@Model.MaxParticipants</dd>
+
+                <dt class="col-sm-3">Стоимость</dt>
+                <dd class="col-sm-9">@Model.Price.ToString("N0") тг.</dd>
+
+                <dt class="col-sm-3">Активно?</dt>
+                <dd class="col-sm-9">@(Model.IsActive ? "Да" : "Нет")</dd>
+            </dl>
+        </div>
+        <div class="card-footer">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Редактировать</a>
+            <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+        </div>
+    </div>
+</div>

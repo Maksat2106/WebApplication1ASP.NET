@@ -1,0 +1,73 @@
+﻿@model IEnumerable<WebApplication1ASP.NET.Models.Event>
+
+@{
+    ViewData["Title"] = "Мероприятия";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="bi bi-calendar-event"></i> Мероприятия</h1>
+        <a asp-action="Create" class="btn btn-primary btn-lg">
+            <i class="bi bi-plus-circle"></i> Добавить событие
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle"></i> Нет мероприятий. Нажмите «Добавить событие», чтобы создать первое.
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card card-event h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                @if (item.IsActive)
+                                {
+                                    <i class="bi bi-check-circle-fill text-success"></i>
+                                }
+                                else
+                                {
+                                    <i class="bi bi-x-circle-fill text-secondary"></i>
+                                }
+                                @Html.DisplayFor(modelItem => item.Title)
+                            </h5>
+                            <p class="card-text">@Html.DisplayFor(modelItem => item.Description)</p>
+                            <hr />
+                            <div class="mb-2">
+                                <i class="bi bi-calendar-date"></i> @item.EventDate.ToString("dd.MM.yyyy HH:mm")
+                            </div>
+                            <div class="mb-2">
+                                <i class="bi bi-geo-alt"></i> @Html.DisplayFor(modelItem => item.Location)
+                            </div>
+                            <div class="mb-2">
+                                <i class="bi bi-people"></i> Макс. участников: @Html.DisplayFor(modelItem => item.MaxParticipants)
+                            </div>
+                            <div class="mb-2">
+                                <i class="bi bi-currency-dollar"></i> Стоимость: @item.Price.ToString("N2") тг.
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <div class="btn-group w-100" role="group">
+                                <a asp-action="Edit" asp-controller="Events" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-pencil"></i> Редактировать
+                                </a>
+                                <a asp-action="Details" asp-controller="Events" asp-route-id="@item.Id" class="btn btn-outline-info btn-sm">
+                                    <i class="bi bi-info-circle"></i> Детали
+                                </a>
+                                <a asp-action="Delete" asp-controller="Events" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-trash"></i> Удалить
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
